@@ -1,182 +1,177 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>日本零食專賣店</title>
+  <title>工作管理與文件自動化應用</title>
   <style>
     body {
-      font-family: 'Helvetica', sans-serif;
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fa;
       margin: 0;
       padding: 0;
-      background-color: #f5f5f5;
-      color: #333;
     }
-    
     header {
-      background-color: #2e3b4e;
-      color: white;
-      padding: 20px;
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 15px 20px;
       text-align: center;
     }
-
-    header h1 {
-      margin: 0;
-      font-size: 2.5em;
-    }
-
-    nav {
-      display: flex;
-      justify-content: center;
-      background-color: #3a4d68;
-      padding: 10px 0;
-    }
-
-    nav a {
-      color: white;
-      margin: 0 20px;
-      text-decoration: none;
-      font-size: 1.1em;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
     .container {
-      padding: 40px;
-    }
-
-    .section-title {
-      font-size: 2em;
-      color: #2e3b4e;
-      margin-bottom: 20px;
-    }
-
-    .products {
       display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
+      padding: 20px;
     }
-
-    .product-card {
+    .task-panel, .file-panel {
+      flex: 1;
+      margin: 10px;
+      padding: 20px;
       background-color: #fff;
       border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      width: 30%;
-      padding: 20px;
-      text-align: center;
-      transition: transform 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
-
-    .product-card img {
-      max-width: 100%;
-      border-radius: 8px;
+    .task-panel h2, .file-panel h2 {
+      margin-top: 0;
     }
-
-    .product-card:hover {
-      transform: scale(1.05);
+    .task-list, .file-list {
+      list-style-type: none;
+      padding: 0;
     }
-
-    .footer {
-      background-color: #2e3b4e;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      margin-top: 40px;
-    }
-
-    .footer p {
-      margin: 0;
-      font-size: 1em;
-    }
-
-    .contact-form {
-      display: grid;
-      gap: 10px;
-      max-width: 400px;
-      margin: 0 auto;
-    }
-
-    .contact-form input, .contact-form textarea {
+    .task-item, .file-item {
       padding: 10px;
-      font-size: 1em;
+      background-color: #ecf0f1;
+      margin-bottom: 10px;
       border-radius: 4px;
-      border: 1px solid #ccc;
     }
-
-    .contact-form button {
-      background-color: #3a4d68;
-      color: white;
-      padding: 10px;
+    .task-item button, .file-item button {
+      padding: 5px 10px;
+      background-color: #3498db;
       border: none;
-      font-size: 1.1em;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .task-item button:hover, .file-item button:hover {
+      background-color: #2980b9;
+    }
+    .add-task, .add-file {
+      margin-bottom: 20px;
+    }
+    .input-field {
+      padding: 10px;
+      width: 80%;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .action-btn {
+      padding: 10px;
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      border-radius: 4px;
       cursor: pointer;
     }
-
-    .contact-form button:hover {
-      background-color: #2e3b4e;
+    .action-btn:hover {
+      background-color: #27ae60;
     }
   </style>
 </head>
 <body>
+
   <header>
-    <h1>日本零食專賣店</h1>
+    <h1>工作管理與文件自動化應用</h1>
   </header>
 
-  <nav>
-    <a href="#home">首頁</a>
-    <a href="#products">產品展示</a>
-    <a href="#contact">聯絡我們</a>
-    <a href="#about">關於我們</a>
-  </nav>
+  <div class="container">
+    <!-- 任務面板 -->
+    <div class="task-panel">
+      <h2>任務管理</h2>
+      
+      <div class="add-task">
+        <input type="text" id="task-input" class="input-field" placeholder="新增任務...">
+        <button class="action-btn" onclick="addTask()">新增任務</button>
+      </div>
+      
+      <ul id="task-list" class="task-list">
+        <!-- 任務會動態加載 -->
+      </ul>
+    </div>
 
-  <div class="container" id="home">
-    <h2 class="section-title">歡迎來到我們的日本零食專賣店！</h2>
-    <p>探索各種獨特又美味的日本零食，從經典的糖果、餅乾，到限量版產品，應有盡有！</p>
-  </div>
-
-  <div class="container" id="products">
-    <h2 class="section-title">熱門商品</h2>
-    <div class="products">
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="零食1">
-        <h3>經典餅乾</h3>
-        <p>清爽口感，適合搭配茶或咖啡。</p>
-        <button>加入購物車</button>
+    <!-- 文件面板 -->
+    <div class="file-panel">
+      <h2>文件管理</h2>
+      
+      <div class="add-file">
+        <input type="file" id="file-input" class="input-field">
+        <button class="action-btn" onclick="uploadFile()">上傳文件</button>
       </div>
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="零食2">
-        <h3>抹茶巧克力</h3>
-        <p>來自日本的正宗抹茶口味，濃郁又不膩。</p>
-        <button>加入購物車</button>
-      </div>
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="零食3">
-        <h3>日式糖果</h3>
-        <p>多種口味，讓你一口接一口。</p>
-        <button>加入購物車</button>
-      </div>
+      
+      <ul id="file-list" class="file-list">
+        <!-- 文件會動態加載 -->
+      </ul>
     </div>
   </div>
 
-  <div class="container" id="contact">
-    <h2 class="section-title">聯絡我們</h2>
-    <form class="contact-form">
-      <input type="text" placeholder="姓名" required>
-      <input type="email" placeholder="電子郵件" required>
-      <textarea placeholder="訊息" required></textarea>
-      <button type="submit">發送訊息</button>
-    </form>
-  </div>
+  <script>
+    // 任務管理
+    const taskList = document.getElementById('task-list');
+    let tasks = [];
 
-  <div class="container" id="about">
-    <h2 class="section-title">關於我們</h2>
-    <p>我們致力於將正宗的日本零食帶給每一位顧客，無論是經典的甜點，還是新奇的口味，這裡都有！我們的目標是提供最好的購物體驗與服務。</p>
-  </div>
+    function addTask() {
+      const taskInput = document.getElementById('task-input');
+      const taskText = taskInput.value.trim();
+      if (taskText) {
+        tasks.push(taskText);
+        taskInput.value = ''; // 清空輸入框
+        renderTasks();
+      }
+    }
 
-  <footer class="footer">
-    <p>&copy; 2025 日本零食專賣店 | 版權所有</p>
-  </footer>
+    function renderTasks() {
+      taskList.innerHTML = '';
+      tasks.forEach((task, index) => {
+        const taskItem = document.createElement('li');
+        taskItem.classList.add('task-item');
+        taskItem.innerHTML = `${task} <button onclick="deleteTask(${index})">刪除</button>`;
+        taskList.appendChild(taskItem);
+      });
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      renderTasks();
+    }
+
+    // 文件管理
+    const fileList = document.getElementById('file-list');
+    let files = [];
+
+    function uploadFile() {
+      const fileInput = document.getElementById('file-input');
+      const file = fileInput.files[0];
+      if (file) {
+        files.push(file.name); // 假設僅儲存文件名
+        fileInput.value = ''; // 清空選擇框
+        renderFiles();
+      }
+    }
+
+    function renderFiles() {
+      fileList.innerHTML = '';
+      files.forEach((file, index) => {
+        const fileItem = document.createElement('li');
+        fileItem.classList.add('file-item');
+        fileItem.innerHTML = `${file} <button onclick="deleteFile(${index})">刪除</button>`;
+        fileList.appendChild(fileItem);
+      });
+    }
+
+    function deleteFile(index) {
+      files.splice(index, 1);
+      renderFiles();
+    }
+
+  </script>
+
 </body>
 </html>
